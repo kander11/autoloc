@@ -1,4 +1,4 @@
-package tn.esprit.skanderbenmna4cce10.web.controller;
+package tn.esprit.skanderbenmna4cce10.web;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;

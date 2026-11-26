@@ -1,24 +1,55 @@
 package tn.esprit.skanderbenmna4cce10.services;
 
-import java.util.List;
-
-import tn.esprit.skanderbenmna4cce10.domain.Agence;
+import tn.esprit.skanderbenmna4cce10.domain.CategorieVehicule;
+import tn.esprit.skanderbenmna4cce10.domain.StatutVehicule;
 import tn.esprit.skanderbenmna4cce10.domain.Vehicule;
+import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeRequestDTO;
+import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeResponseDTO;
+import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeResumeDTO;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 public interface IVehiculeService {
 
-    Vehicule create(Vehicule vehicule);
+    // Méthodes du TP (DTO)
+    VehiculeResponseDTO create(VehiculeRequestDTO dto);
 
-    Vehicule findById(Long id);
+    VehiculeResponseDTO findById(Long id);
 
-    List<Vehicule> findAll();
+    List<VehiculeResumeDTO> findAll();
 
+    // Méthodes existantes
     Vehicule update(Long id, Vehicule vehicule);
 
     void deleteById(Long id);
+
     Vehicule assignAgence(Long vehiculeId, Long agenceId);
 
     Vehicule assignEquipement(Long vehiculeId, Long equipementId);
+
     Vehicule unassignEquipement(Long vehiculeId, Long equipementId);
+
     Vehicule addAndAssignAgence(Vehicule vehicule, Long agenceId);
+
+    // Étape 6 : Keywords (K1 à K10)
+    List<VehiculeResumeDTO> findByMarque(String marque);
+
+    List<VehiculeResumeDTO> findByCategorieAndStatut(CategorieVehicule categorie, StatutVehicule statut);
+
+    List<VehiculeResumeDTO> findByTarifBetween(BigDecimal min, BigDecimal max);
+
+    List<VehiculeResumeDTO> findByModeleContaining(String motCle);
+
+    List<VehiculeResumeDTO> findByCategories(List<CategorieVehicule> categories);
+
+    boolean existsByImmatriculation(String immatriculation);
+
+    long countByStatut(StatutVehicule statut);
+
+    List<VehiculeResumeDTO> findTop3MoinsChers();
+
+    List<VehiculeResumeDTO> findByAgenceId(Long agenceId);
+
+    List<VehiculeResumeDTO> findSansAgence();
 }

@@ -52,6 +52,16 @@ public class AgenceServiceImpl implements IAgenceService {
         agenceRepository.deleteById(id);
     }
 
+    @Override
+    public List<Agence> getByVilleAndAdresse(String ville, String adresse) {
+        return agenceRepository.getByVilleAndAdresse(ville, adresse);
+    }
+
+    @Override
+    public Agence findByNom(String nom) {
+        return agenceRepository.findByNom(nom);
+    }
+
     private void verifier(Agence agence) {
         if (estVide(agence.getNom())) {
             throw new IllegalArgumentException("Le nom de l'agence est obligatoire");
