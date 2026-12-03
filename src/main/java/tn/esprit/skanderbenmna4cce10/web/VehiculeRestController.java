@@ -1,9 +1,11 @@
 package tn.esprit.skanderbenmna4cce10.web;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -19,6 +21,7 @@ import tn.esprit.skanderbenmna4cce10.domain.CategorieVehicule;
 import tn.esprit.skanderbenmna4cce10.domain.StatutVehicule;
 import tn.esprit.skanderbenmna4cce10.domain.Vehicule;
 import tn.esprit.skanderbenmna4cce10.services.IVehiculeService;
+import tn.esprit.skanderbenmna4cce10.web.dto.NbVehiculesAgenceDTO;
 import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeRequestDTO;
 import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeResponseDTO;
 import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeResumeDTO;
@@ -138,5 +141,50 @@ public class VehiculeRestController {
     @GetMapping("/recherche/sans-agence")
     public List<VehiculeResumeDTO> findSansAgence() {
         return vehiculeService.findSansAgence();
+    }
+
+    // ===== Étape 7 : jointures (J1 à J8) =====
+
+    // J1
+    @GetMapping("/ville/{ville}")
+    public List<VehiculeResumeDTO> findByVilleAgence(@PathVariable String ville) {
+        return vehiculeService.findByVilleAgence(ville);
+    }
+
+    // J2
+    @GetMapping("/equipement/{libelle}")
+    public List<VehiculeResumeDTO> findByEquipement(@PathVariable String libelle) {
+        return vehiculeService.findByEquipement(libelle);
+    }
+
+    // J3
+    @GetMapping("/equipements/min/{n}")
+    public List<VehiculeResumeDTO> findAvecAuMoinsNEquipements(@PathVariable long n) {
+        return vehiculeService.findAvecAuMoinsNEquipements(n);
+    }
+
+    // J4
+    @GetMapping("/reserves/client/{clientId}")
+    public List<VehiculeResumeDTO> findReservesParClient(@PathVariable Long clientId) {
+        return vehiculeService.findReservesParClient(clientId);
+    }
+
+    // J5
+    @GetMapping("/jamais-reserves")
+    public List<VehiculeResumeDTO> findJamaisReserves() {
+        return vehiculeService.findJamaisReserves();
+    }
+
+    // J6 (date au format AAAA-MM-JJ)
+    @GetMapping("/maintenance/date/{date}")
+    public List<VehiculeResumeDTO> findEnMaintenanceLe(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return vehiculeService.findEnMaintenanceLe(date);
+    }
+
+    // J8
+    @GetMapping("/nombre-par-agence")
+    public List<NbVehiculesAgenceDTO> compterParAgence() {
+        return vehiculeService.compterParAgence();
     }
 }

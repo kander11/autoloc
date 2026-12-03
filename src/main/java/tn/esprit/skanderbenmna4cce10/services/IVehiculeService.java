@@ -3,11 +3,13 @@ package tn.esprit.skanderbenmna4cce10.services;
 import tn.esprit.skanderbenmna4cce10.domain.CategorieVehicule;
 import tn.esprit.skanderbenmna4cce10.domain.StatutVehicule;
 import tn.esprit.skanderbenmna4cce10.domain.Vehicule;
+import tn.esprit.skanderbenmna4cce10.web.dto.NbVehiculesAgenceDTO;
 import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeRequestDTO;
 import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeResponseDTO;
 import tn.esprit.skanderbenmna4cce10.web.dto.VehiculeResumeDTO;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -52,4 +54,19 @@ public interface IVehiculeService {
     List<VehiculeResumeDTO> findByAgenceId(Long agenceId);
 
     List<VehiculeResumeDTO> findSansAgence();
+
+    // Étape 7 : jointures (J1 à J8)
+    List<VehiculeResumeDTO> findByVilleAgence(String ville);
+
+    List<VehiculeResumeDTO> findByEquipement(String libelle);
+
+    List<VehiculeResumeDTO> findAvecAuMoinsNEquipements(long n);
+
+    List<VehiculeResumeDTO> findReservesParClient(Long clientId);
+
+    List<VehiculeResumeDTO> findJamaisReserves();
+
+    List<VehiculeResumeDTO> findEnMaintenanceLe(LocalDate date);
+
+    List<NbVehiculesAgenceDTO> compterParAgence();
 }
